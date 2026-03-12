@@ -1,0 +1,15 @@
+.DS_Store
+*.swp
+*.swo
+
+# Docusaurus
+node_modules/
+build/
+.docusaurus/
+
+# Wrangler
+.wrangler/
+
+# Local env
+.env
+.env.local
