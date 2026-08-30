@@ -4,7 +4,6 @@ on:
   push:
     branches: [main]
     paths:
-      - 'coming-soon/**'
       - 'docs/**'
       - 'blog/**'
       - 'src/**'
@@ -29,40 +28,20 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # -------------------------------------------------------------------------
-      # COMING SOON MODE
-      # Deploys the static coming-soon/ directory directly - no build step needed.
-      #
-      # TO LAUNCH THE FULL SITE:
-      #   1. Uncomment the "Install dependencies" and "Build" steps below
-      #   2. Change the deploy command to: pages deploy build --project-name=harness-protocol
-      #   3. Update the paths trigger above to remove 'coming-soon/**' if desired
-      # -------------------------------------------------------------------------
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
 
       - name: Deploy to Cloudflare Pages
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy coming-soon --project-name=harness-protocol --branch main
-
-      # -------------------------------------------------------------------------
-      # FULL SITE (uncomment when ready to launch)
-      # -------------------------------------------------------------------------
-      # - uses: actions/setup-node@v4
-      #   with:
-      #     node-version: 20
-      #     cache: npm
-      #
-      # - name: Install dependencies
-      #   run: npm ci
-      #
-      # - name: Build
-      #   run: npm run build
-      #
-      # - name: Deploy to Cloudflare Pages
-      #   uses: cloudflare/wrangler-action@v3
-      #   with:
-      #     apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-      #     accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-      #     command: pages deploy build --project-name=harness-protocol --branch main
+          command: pages deploy build --project-name=harness-protocol --branch main
