@@ -1,114 +1,12 @@
-import React from 'react';
+import React, {useState} from 'react';
 import Link from '@docusaurus/Link';
-import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Layout from '@theme/Layout';
 
-const features = [
-  {
-    title: 'Vendor-neutral',
-    description:
-      'One format that works across Claude Code, Copilot, Cursor, and any harness that adopts the spec. Switch tools without losing your setup.',
-  },
-  {
-    title: 'Complete operational context',
-    description:
-      'Plugins, MCP servers, environment requirements, behavioral instructions, and permissions — all in one validated YAML file.',
-  },
-  {
-    title: 'Designed for sharing',
-    description:
-      'Commit a harness.yaml to your dotfiles. Share it with a teammate. Publish it to the registry. Your full AI setup travels with you.',
-  },
-];
-
-const layers = [
-  {
-    name: 'Schema',
-    status: 'v1 — current',
-    current: true,
-    description: 'The harness.yaml format, JSON Schema validation, security model, and plugin manifest.',
-    to: '/docs/intro',
-  },
-  {
-    name: 'Exchange',
-    status: 'v2 — planned',
-    current: false,
-    description: 'Harness-to-harness sharing: publish, fetch, and compose harnesses across tools and teams.',
-    to: '/docs/extensions/roadmap',
-  },
-  {
-    name: 'Registry',
-    status: 'v2/v3 — planned',
-    current: false,
-    description: 'Hosted discovery at harnessprotocol.ai: search, publish, version resolution, and integrity verification.',
-    to: '/docs/extensions/roadmap',
-  },
-];
-
-function Hero() {
-  const { siteConfig } = useDocusaurusContext();
-  return (
-    <header className="hero">
-      <div className="container">
-        <h1 className="hero__title">{siteConfig.title}</h1>
-        <p className="hero__subtitle">{siteConfig.tagline}</p>
-        <div className="hero-schema">
-          <code>$schema: https://harnessprotocol.ai/schema/v1/harness.schema.json</code>
-        </div>
-        <div style={{ marginTop: '1.5rem', display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
-          <Link className="button button--primary button--lg" to="/docs/intro">
-            Read the Spec
-          </Link>
-          <Link className="button button--outline button--lg" href="https://harnessprotocol.ai/schema/v1/harness.schema.json">
-            JSON Schema ↗
-          </Link>
-          <Link className="button button--outline button--lg" href="https://github.com/harnessprotocol/harness-protocol">
-            GitHub ↗
-          </Link>
-        </div>
-      </div>
-    </header>
-  );
-}
-
-function Features() {
-  return (
-    <section className="container">
-      <div className="features">
-        {features.map((f, idx) => (
-          <div key={idx} className="feature">
-            <h3>{f.title}</h3>
-            <p>{f.description}</p>
-          </div>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-function MinimalExample() {
-  return (
-    <section className="container" style={{ paddingBottom: '2rem' }}>
-      <h2 style={{ textAlign: 'center', marginBottom: '0.25rem' }}>What a harness looks like</h2>
-      <p style={{ textAlign: 'center', opacity: 0.7, marginBottom: '1.5rem' }}>
-        A <code>harness.yaml</code> is a validated YAML file that captures your full AI setup.
-      </p>
-      <div style={{ maxWidth: 680, margin: '0 auto' }}>
-        <pre style={{
-          background: 'var(--ifm-background-surface-color)',
-          border: '1px solid var(--ifm-color-emphasis-200)',
-          borderRadius: 10,
-          padding: '1.5rem',
-          fontSize: '0.88rem',
-          lineHeight: 1.6,
-          overflowX: 'auto',
-        }}>
-{`$schema: https://harnessprotocol.ai/schema/v1/harness.schema.json
+const harnessExample = `$schema: https://harnessprotocol.io/schema/v1/harness.schema.json
 version: "1"
 
 metadata:
   name: data-engineer
-  description: SQL, dbt, and data pipeline workflows.
 
 plugins:
   - name: data-lineage
@@ -118,61 +16,227 @@ mcp-servers:
   postgres:
     transport: stdio
     command: uvx
-    args: [mcp-server-postgres, \${DB_CONNECTION_STRING}]
+    args: [mcp-server-postgres]`;
 
-env:
-  - name: DB_CONNECTION_STRING
-    description: PostgreSQL connection string.
-    required: true
-    sensitive: true
+const principles = [
+  {
+    title: 'Portable by default',
+    description:
+      'The format belongs to you, not to a particular editor or agent runtime.',
+  },
+  {
+    title: 'Complete enough to reproduce',
+    description:
+      'Plugins, MCP servers, environment, instructions, and permissions travel together.',
+  },
+  {
+    title: 'Plain text and reviewable',
+    description:
+      'Keep it in dotfiles, discuss it in a pull request, and validate it before it runs.',
+  },
+];
 
-instructions:
-  operational: |
-    Prefer set-based SQL over row-by-row loops.
-    Check the dbt DAG before modifying shared models.
-  import-mode: merge`}
-        </pre>
+const layers = [
+  {
+    name: 'Schema',
+    version: 'v1',
+    status: 'Available now',
+    description:
+      'The harness.yaml format, JSON Schema validation, security model, and plugin manifest.',
+    to: '/docs/intro',
+    current: true,
+  },
+  {
+    name: 'Exchange',
+    version: 'v2',
+    status: 'Planned',
+    description:
+      'Publish, fetch, and compose harnesses across tools and teams.',
+    to: '/docs/extensions/roadmap',
+  },
+  {
+    name: 'Registry',
+    version: 'v2 / v3',
+    status: 'Planned',
+    description:
+      'Discovery, version resolution, and integrity verification.',
+    to: '/docs/extensions/roadmap',
+  },
+];
+
+function ArrowIcon() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 16 16">
+      <path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" />
+    </svg>
+  );
+}
+
+function CodeArtifact() {
+  const [copyState, setCopyState] = useState('idle');
+
+  async function copyExample() {
+    try {
+      await navigator.clipboard.writeText(harnessExample);
+      setCopyState('copied');
+    } catch {
+      setCopyState('error');
+    }
+
+    window.setTimeout(() => setCopyState('idle'), 3000);
+  }
+
+  return (
+    <div className="home-artifact" aria-label="Example harness.yaml file">
+      <div className="home-artifact__bar">
+        <span className="home-artifact__filename">harness.yaml</span>
+        <button className="home-artifact__copy" type="button" onClick={copyExample}>
+          {copyState === 'copied'
+            ? 'Copied'
+            : copyState === 'error'
+              ? 'Try again'
+              : 'Copy'}
+        </button>
       </div>
-      <p style={{ textAlign: 'center', marginTop: '1rem' }}>
-        <Link to="/docs/examples/data-engineer">See more examples →</Link>
-      </p>
+      <pre className="home-artifact__code">
+        <code>{harnessExample}</code>
+      </pre>
+      <div className="home-artifact__footer">
+        <span className="home-artifact__valid">
+          <span aria-hidden="true" /> Valid v1 profile
+        </span>
+        <Link to="/docs/protocol/profile-schema">Schema reference</Link>
+      </div>
+    </div>
+  );
+}
+
+function Hero() {
+  return (
+    <header className="home-hero">
+      <div className="home-shell home-hero__layout">
+        <div className="home-hero__copy">
+          <p className="home-status">
+            <span>Open specification</span>
+            <span aria-hidden="true">·</span>
+            <span>Schema v1</span>
+          </p>
+          <h1>One portable format for your coding agent setup.</h1>
+          <p className="home-hero__lede">
+            Describe tools, context, and permissions once in a validated{' '}
+            <code>harness.yaml</code>. Any compatible harness can read it.
+          </p>
+          <div className="home-actions">
+            <Link className="home-button home-button--primary" to="/docs/intro">
+              Read the specification
+              <ArrowIcon />
+            </Link>
+            <Link
+              className="home-button home-button--quiet"
+              href="https://github.com/harnessprotocol/harness-protocol">
+              View on GitHub
+            </Link>
+          </div>
+        </div>
+        <CodeArtifact />
+      </div>
+    </header>
+  );
+}
+
+function Principles() {
+  return (
+    <section className="home-section">
+      <div className="home-shell home-principles">
+        <div className="home-section__intro">
+          <h2>A shared contract between people and tools.</h2>
+          <p>
+            Harness Protocol standardizes the setup layer without prescribing
+            the runtime behind it.
+          </p>
+        </div>
+        <div className="home-principles__list">
+          {principles.map((principle) => (
+            <article key={principle.title} className="home-principle">
+              <h3>{principle.title}</h3>
+              <p>{principle.description}</p>
+            </article>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }
 
-function Layers() {
+function ProtocolLayers() {
   return (
-    <section className="container" style={{ paddingBottom: '3rem' }}>
-      <h2 style={{ textAlign: 'center', marginBottom: '0.25rem' }}>Protocol layers</h2>
-      <p style={{ textAlign: 'center', opacity: 0.7, marginBottom: '1.5rem' }}>
-        Layers are intentionally decoupled — implement Schema today without waiting for Exchange or Registry.
-      </p>
-      <div className="layers">
-        {layers.map((l) => (
-          <Link key={l.name} to={l.to} style={{ textDecoration: 'none', color: 'inherit' }}>
-            <div className="layer">
-              <span className={`layer-status ${l.current ? 'layer-status--current' : 'layer-status--planned'}`}>
-                {l.status}
+    <section className="home-section home-section--tinted">
+      <div className="home-shell">
+        <div className="home-section__intro home-section__intro--wide">
+          <h2>Adopt only the layer you need.</h2>
+          <p>
+            Schema is ready now. Exchange and registry infrastructure can
+            follow without blocking local validation.
+          </p>
+        </div>
+        <div className="home-layers">
+          {layers.map((layer) => (
+            <Link key={layer.name} className="home-layer" to={layer.to}>
+              <div className="home-layer__name">
+                <span>{layer.name}</span>
+                <small>{layer.version}</small>
+              </div>
+              <p>{layer.description}</p>
+              <span
+                className={
+                  layer.current
+                    ? 'home-layer__status home-layer__status--current'
+                    : 'home-layer__status'
+                }>
+                {layer.status}
               </span>
-              <h3>{l.name}</h3>
-              <p>{l.description}</p>
-            </div>
+              <ArrowIcon />
+            </Link>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function StartHere() {
+  return (
+    <section className="home-start">
+      <div className="home-shell home-start__layout">
+        <div>
+          <h2>Start with a five-line profile.</h2>
+          <p>Add only what your setup actually needs.</p>
+        </div>
+        <div className="home-start__links">
+          <Link to="/docs/examples/minimal">
+            Minimal example
+            <ArrowIcon />
           </Link>
-        ))}
+          <Link href="https://harnessprotocol.io/schema/v1/harness.schema.json">
+            JSON Schema
+            <ArrowIcon />
+          </Link>
+        </div>
       </div>
     </section>
   );
 }
 
 export default function Home() {
-  const { siteConfig } = useDocusaurusContext();
   return (
-    <Layout title={siteConfig.title} description={siteConfig.tagline}>
-      <Hero />
-      <main>
-        <Features />
-        <MinimalExample />
-        <Layers />
+    <Layout
+      title="Portable configuration for coding agents"
+      description="Harness Protocol is an open specification for portable coding-agent configuration.">
+      <main className="home-main">
+        <Hero />
+        <Principles />
+        <ProtocolLayers />
+        <StartHere />
       </main>
     </Layout>
   );

@@ -30,7 +30,7 @@ Layers are intentionally decoupled. A tool can implement Schema-layer validation
 The minimal valid profile requires only `version` and `metadata.name`:
 
 ```yaml
-$schema: https://harnessprotocol.ai/schema/v1/harness.schema.json
+$schema: https://harnessprotocol.io/schema/v1/harness.schema.json
 version: "1"
 metadata:
   name: my-harness
@@ -61,7 +61,7 @@ print('PASS')
 
 The machine-readable source of truth:
 
-- [`harness.schema.json`](https://harnessprotocol.ai/schema/v1/harness.schema.json) — profile validation
-- [`plugin.schema.json`](https://harnessprotocol.ai/schema/v1/plugin.schema.json) — plugin manifest validation
+- [`harness.schema.json`](https://harnessprotocol.io/schema/v1/harness.schema.json) — profile validation
+- [`plugin.schema.json`](https://harnessprotocol.io/schema/v1/plugin.schema.json) — plugin manifest validation
 
 Add the `$schema` line to your `harness.yaml` to get editor autocomplete and inline validation in VS Code.

@@ -9,7 +9,7 @@ Fragments are partial harness documents designed for composition. They skip requ
 ## Declaring a fragment
 
 ```yaml
-$schema: https://harnessprotocol.ai/schema/v1/harness.schema.json
+$schema: https://harnessprotocol.io/schema/v1/harness.schema.json
 version: "1"
 kind: fragment
 
