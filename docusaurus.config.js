@@ -9,6 +9,10 @@ const config = {
   url: 'https://harnessprotocol.io',
   baseUrl: '/',
 
+  stylesheets: [
+    'https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap',
+  ],
+
   organizationName: 'harnessprotocol',
   projectName: 'harnessprotocol.io',
 
@@ -60,24 +64,24 @@ const config = {
     /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
     ({
       colorMode: {
-        defaultMode: 'dark',
+        defaultMode: 'light',
         disableSwitch: false,
         respectPrefersColorScheme: true,
       },
       navbar: {
-        title: '',
+        title: 'Harness Protocol',
         logo: {
           alt: 'Harness Protocol',
-          src: 'img/logo-wordmark-light.svg',
-          srcDark: 'img/logo-wordmark.svg',
-          height: 32,
+          src: 'img/logo-mark-light.svg',
+          srcDark: 'img/logo.svg',
+          height: 28,
         },
         items: [
           {
             type: 'docSidebar',
             sidebarId: 'docs',
             position: 'left',
-            label: 'Spec',
+            label: 'Documentation',
           },
           {
             href: 'https://harnessprotocol.io/schema/v1/harness.schema.json',
@@ -92,7 +96,7 @@ const config = {
         ],
       },
       footer: {
-        style: 'dark',
+        style: 'light',
         links: [
           {
             title: 'Spec',
@@ -129,7 +133,7 @@ const config = {
             ],
           },
         ],
-        copyright: `Copyright © ${new Date().getFullYear()} Harness Protocol contributors. Apache 2.0 License.`,
+        copyright: `Harness Protocol contributors · Apache 2.0 · ${new Date().getFullYear()}`,
       },
       prism: {
         theme: require('prism-react-renderer').themes.github,

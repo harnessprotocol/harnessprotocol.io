@@ -4,7 +4,7 @@ sidebar_position: 9
 
 # Plugin Manifest
 
-Plugin authors declare their plugin's identity and capabilities in a `plugin.json` file, validated against [`plugin.schema.json`](https://harnessprotocol.ai/schema/v1/plugin.schema.json).
+Plugin authors declare their plugin's identity and capabilities in a `plugin.json` file, validated against [`plugin.schema.json`](https://harnessprotocol.io/schema/v1/plugin.schema.json).
 
 ## Format
 
@@ -58,7 +58,7 @@ Validate a plugin.json against the schema:
 ```bash
 python3 -c "
 import json, jsonschema, urllib.request
-with urllib.request.urlopen('https://harnessprotocol.ai/schema/v1/plugin.schema.json') as r:
+with urllib.request.urlopen('https://harnessprotocol.io/schema/v1/plugin.schema.json') as r:
     schema = json.loads(r.read())
 jsonschema.validate(json.load(open('plugin.json')), schema)
 print('PASS')

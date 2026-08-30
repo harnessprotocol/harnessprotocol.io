@@ -43,4 +43,4 @@ Semver ranges follow the [node-semver](https://github.com/npm/node-semver#ranges
 
 ## Plugin manifest
 
-Each plugin source must contain a `plugin.json` manifest validated against [`plugin.schema.json`](https://harnessprotocol.ai/schema/v1/plugin.schema.json). See [Plugin Manifest](./plugin-manifest) for the full manifest format.
+Each plugin source must contain a `plugin.json` manifest validated against [`plugin.schema.json`](https://harnessprotocol.io/schema/v1/plugin.schema.json). See [Plugin Manifest](./plugin-manifest) for the full manifest format.

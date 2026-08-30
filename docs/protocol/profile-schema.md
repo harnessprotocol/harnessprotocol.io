@@ -11,7 +11,7 @@ Full field reference for `harness.yaml`. This is the normative specification for
 ### `$schema`
 
 ```yaml
-$schema: https://harnessprotocol.ai/schema/v1/harness.schema.json
+$schema: https://harnessprotocol.io/schema/v1/harness.schema.json
 ```
 
 Optional but strongly recommended. Enables editor autocomplete and inline validation in VS Code and other JSON Schema-aware editors.

@@ -9,7 +9,7 @@ A complete profile exercising every v1 section: metadata, plugins, mcp-servers, 
 **Scenario:** Working with PostgreSQL databases, dbt models, and data pipelines.
 
 ```yaml
-$schema: https://harnessprotocol.ai/schema/v1/harness.schema.json
+$schema: https://harnessprotocol.io/schema/v1/harness.schema.json
 version: "1"
 
 metadata:
