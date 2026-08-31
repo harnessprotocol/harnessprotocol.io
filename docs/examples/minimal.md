@@ -4,7 +4,7 @@ sidebar_position: 1
 
 # Minimal Profile
 
-The smallest valid Harness Protocol v1 profile — passes schema validation with only `version` and `metadata.name`.
+The smallest valid Harness Protocol v1 profile — passes schema validation with only `version`, `metadata.name`, and `metadata.description`.
 
 ```yaml
 $schema: https://harnessprotocol.io/schema/v1/harness.schema.json

@@ -27,7 +27,7 @@ Layers are intentionally decoupled. A tool can implement Schema-layer validation
 
 ## Quick start
 
-The minimal valid profile requires only `version` and `metadata.name`:
+The minimal valid profile requires only `version`, `metadata.name`, and `metadata.description`:
 
 ```yaml
 $schema: https://harnessprotocol.io/schema/v1/harness.schema.json
