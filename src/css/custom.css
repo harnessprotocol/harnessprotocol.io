@@ -40,6 +40,7 @@
   --hp-success: oklch(72% 0.16 151);
   --hp-shell: 74rem;
   --hp-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ifm-font-weight-bold: 600;
 }
 
 [data-theme='dark'] {
@@ -332,9 +333,9 @@ button:focus-visible {
   font-weight: 500;
 }
 
+/* Keep Infima's `display: block; overflow: auto` so wide tables scroll
+   inside the content column instead of forcing page-level scroll */
 .markdown table {
-  display: table;
-  width: 100%;
   margin: 1.5rem 0 2rem;
   font-size: 0.92rem;
 }
@@ -1024,10 +1025,6 @@ button:focus-visible {
   .footer__copyright {
     margin-top: 2rem;
   }
-
-  .markdown table {
-    display: block;
-  }
 }
 
 @media (pointer: coarse) {
@@ -1048,5 +1045,118 @@ button:focus-visible {
   *::after {
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* Fallback palette for browsers without oklch() (pre-2023). Custom
+   properties holding oklch become invalid at computed-value time — a plain
+   hex fallback line cannot rescue a var(), so the tokens themselves are
+   redefined here. Values are exact sRGB conversions of the oklch tokens
+   above; keep in sync when the palette changes. */
+@supports not (color: oklch(50% 0 0)) {
+  :root {
+    --ifm-color-primary: #0064d2;
+    --ifm-color-primary-dark: #0054c1;
+    --ifm-color-primary-darker: #0049af;
+    --ifm-color-primary-darkest: #00368e;
+    --ifm-color-primary-light: #2b7cdf;
+    --ifm-color-primary-lighter: #639dea;
+    --ifm-color-primary-lightest: #d6e6fc;
+    --ifm-background-color: #f8fafd;
+    --ifm-background-surface-color: #f0f4f9;
+    --ifm-font-color-base: #151d29;
+    --ifm-heading-color: #09121e;
+    --ifm-menu-color: #444e5b;
+    --ifm-menu-color-active: #0049af;
+    --ifm-toc-border-color: #d6dbe3;
+    --ifm-table-border-color: #ced5de;
+    --docusaurus-highlighted-code-line-bg: #d8e6f9;
+    --hp-ink: #09121e;
+    --hp-text: #232c38;
+    --hp-muted: #4f5966;
+    --hp-subtle: #616a76;
+    --hp-line: #d6dbe3;
+    --hp-surface: #f0f4f9;
+    --hp-surface-strong: #e4eaf3;
+    --hp-blue: #0064d2;
+    --hp-blue-dark: #0049af;
+    --hp-blue-wash: #dbebff;
+    --hp-code: #0b1420;
+    --hp-code-surface: #131d2b;
+    --hp-code-text: #dbe2eb;
+    --hp-code-muted: #8b96a5;
+    --hp-success: #46c06e;
+  }
+
+  [data-theme='dark'] {
+    --ifm-color-primary: #6ca7f5;
+    --ifm-color-primary-dark: #4f93ec;
+    --ifm-color-primary-darker: #3983e1;
+    --ifm-color-primary-darkest: #1a67c2;
+    --ifm-color-primary-light: #8dbaf7;
+    --ifm-color-primary-lighter: #adcdf8;
+    --ifm-color-primary-lightest: #d3e3f9;
+    --ifm-background-color: #070e17;
+    --ifm-background-surface-color: #0e1621;
+    --ifm-font-color-base: #d2d8e1;
+    --ifm-heading-color: #ebeff4;
+    --ifm-menu-color: #9da5b0;
+    --ifm-menu-color-active: #8dbaf7;
+    --ifm-toc-border-color: #252c35;
+    --ifm-table-border-color: #29313c;
+    --docusaurus-highlighted-code-line-bg: #1f3149;
+    --hp-ink: #ebeff4;
+    --hp-text: #cbd2da;
+    --hp-muted: #979faa;
+    --hp-subtle: #7e8792;
+    --hp-line: #252c35;
+    --hp-surface: #0e1621;
+    --hp-surface-strong: #16202c;
+    --hp-blue: #6ca7f5;
+    --hp-blue-dark: #8dbaf7;
+    --hp-blue-wash: #132741;
+    --hp-code: #03060c;
+    --hp-code-surface: #091019;
+    --hp-code-text: #dfe5ed;
+    --hp-code-muted: #9099a6;
+  }
+
+  .navbar {
+    background: rgba(248, 250, 253, 0.94);
+  }
+
+  [data-theme='dark'] .navbar {
+    background: rgba(7, 14, 23, 0.94);
+  }
+
+  .home-button--primary,
+  .home-button--primary:hover {
+    color: #f6f9fd;
+  }
+
+  [data-theme='dark'] .home-button--primary,
+  [data-theme='dark'] .home-button--primary:hover {
+    color: #070e17;
+  }
+
+  .home-start {
+    background: #09121e;
+    color: #f6f9fd;
+  }
+
+  [data-theme='dark'] .home-start {
+    background: #03060c;
+  }
+
+  .home-start p {
+    color: #a4acb6;
+  }
+
+  .home-start__links a {
+    color: #eef2f7;
+  }
+
+  .home-start__links a:hover {
+    color: #8dbaf7;
   }
 }

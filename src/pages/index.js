@@ -1,6 +1,7 @@
-import React, {useState} from 'react';
+import React, {useEffect, useRef, useState} from 'react';
 import Link from '@docusaurus/Link';
 import Layout from '@theme/Layout';
+import {Highlight, themes} from 'prism-react-renderer';
 
 const harnessExample = `$schema: https://harnessprotocol.io/schema/v1/harness.schema.json
 version: "1"
@@ -75,6 +76,9 @@ function ArrowIcon() {
 
 function CodeArtifact() {
   const [copyState, setCopyState] = useState('idle');
+  const resetTimer = useRef(null);
+
+  useEffect(() => () => window.clearTimeout(resetTimer.current), []);
 
   async function copyExample() {
     try {
@@ -84,14 +88,19 @@ function CodeArtifact() {
       setCopyState('error');
     }
 
-    window.setTimeout(() => setCopyState('idle'), 3000);
+    window.clearTimeout(resetTimer.current);
+    resetTimer.current = window.setTimeout(() => setCopyState('idle'), 3000);
   }
 
   return (
-    <div className="home-artifact" aria-label="Example harness.yaml file">
+    <div className="home-artifact" role="group" aria-label="Example harness.yaml file">
       <div className="home-artifact__bar">
         <span className="home-artifact__filename">harness.yaml</span>
-        <button className="home-artifact__copy" type="button" onClick={copyExample}>
+        <button
+          className="home-artifact__copy"
+          type="button"
+          aria-live="polite"
+          onClick={copyExample}>
           {copyState === 'copied'
             ? 'Copied'
             : copyState === 'error'
@@ -99,9 +108,22 @@ function CodeArtifact() {
               : 'Copy'}
         </button>
       </div>
-      <pre className="home-artifact__code">
-        <code>{harnessExample}</code>
-      </pre>
+      <Highlight code={harnessExample} language="yaml" theme={themes.dracula}>
+        {({tokens, getTokenProps}) => (
+          <pre className="home-artifact__code">
+            <code>
+              {tokens.map((line, i) => (
+                <React.Fragment key={i}>
+                  {line.map((token, key) => (
+                    <span key={key} {...getTokenProps({token})} />
+                  ))}
+                  {'\n'}
+                </React.Fragment>
+              ))}
+            </code>
+          </pre>
+        )}
+      </Highlight>
       <div className="home-artifact__footer">
         <span className="home-artifact__valid">
           <span aria-hidden="true" /> Valid v1 profile
