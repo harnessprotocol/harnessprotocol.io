@@ -7,6 +7,7 @@ version: "1"
 
 metadata:
   name: data-engineer
+  description: SQL, dbt, and data pipeline workflows.
 
 plugins:
   - name: data-lineage

@@ -1,5 +1,5 @@
 # Internal redirects for the Harness Protocol site.
-# The harnessprotocol.io → harnessprotocol.ai redirect is handled
-# at the Cloudflare DNS level (bulk redirect rule), not here.
+# Both harnessprotocol.io and harnessprotocol.ai are custom domains
+# on the harness-protocol Worker (see wrangler.jsonc).
 
 /docs /docs/intro 301

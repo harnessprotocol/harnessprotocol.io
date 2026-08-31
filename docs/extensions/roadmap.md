@@ -20,7 +20,7 @@ The Exchange layer adds infrastructure for sharing harnesses across tools and te
 
 ## Registry layer (v2/v3)
 
-The Registry layer adds hosted discovery at `harnessprotocol.ai`.
+The Registry layer adds hosted discovery at `harnessprotocol.io`.
 
 **Planned features:**
 

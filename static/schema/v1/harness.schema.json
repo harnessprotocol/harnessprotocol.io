@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://harnessprotocol.ai/schema/v1/harness.schema.json",
+  "$id": "https://harnessprotocol.io/schema/v1/harness.schema.json",
   "title": "Harness Protocol v1",
   "description": "Schema for harness.yaml profiles following the Harness Protocol v1 specification. Validates both full profiles and partial fragments.",
   "type": "object",
@@ -8,7 +8,7 @@
   "properties": {
     "$schema": {
       "type": "string",
-      "description": "JSON Schema URI for editor tooling. Recommended value: 'https://harnessprotocol.ai/schema/v1/harness.schema.json'."
+      "description": "JSON Schema URI for editor tooling. Recommended value: 'https://harnessprotocol.io/schema/v1/harness.schema.json'."
     },
     "version": {
       "type": "string",
@@ -38,6 +38,7 @@
         },
         "author": {
           "type": "object",
+          "required": ["name"],
           "description": "Profile author information.",
           "properties": {
             "name": {
@@ -88,7 +89,7 @@
           },
           "source": {
             "type": "string",
-            "pattern": "^[a-zA-Z0-9_.-]+/[a-zA-Z0-9_.-]+$",
+            "pattern": "^[a-zA-Z0-9_][a-zA-Z0-9_.-]*/[a-zA-Z0-9_][a-zA-Z0-9_.-]*$",
             "description": "Source repository in 'owner/repo' format. Example: 'harnessprotocol/harness-kit'. Used to locate and fetch the plugin. Replaces the legacy 'marketplace' indirection."
           },
           "version": {
@@ -103,6 +104,12 @@
             "type": "object",
             "description": "Plugin-specific configuration. The shape of this object is defined by the plugin manifest.",
             "additionalProperties": true
+          },
+          "loading": {
+            "type": "string",
+            "enum": ["eager", "deferred"],
+            "default": "eager",
+            "description": "Controls when the plugin's tools and context are loaded into the agent's context window. 'eager' loads at session start (default). 'deferred' loads on first invocation, reducing initial context size."
           },
           "integrity": {
             "type": "object",
@@ -120,11 +127,188 @@
         "additionalProperties": false
       }
     },
+    "skills": {
+      "type": "array",
+      "description": "Skills to make available in the harness. A skill is a portable, named capability — a directory containing a SKILL.md file — that an agent loads on demand. Skills may be bundled by a plugin or declared directly here; this section declares them directly without requiring a full plugin.",
+      "items": {
+        "type": "object",
+        "required": ["name"],
+        "description": "A skill declaration. 'source' is required unless the entry only suppresses an inherited skill via 'enabled: false'.",
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^[a-z0-9]([a-z0-9-]{0,62}[a-z0-9])?$",
+            "description": "Skill identifier in lowercase kebab-case. Max 64 characters. Should match the skill's SKILL.md frontmatter name."
+          },
+          "source": {
+            "type": "string",
+            "description": "Where the skill is fetched from: 'owner/repo', 'owner/repo/path/to/skill' (GitHub), or './local/path' (local path). Resolves per the Source Resolution algorithm."
+          },
+          "version": {
+            "type": "string",
+            "description": "Semver range constraint for owner/repo sources. Examples: '>=1.0.0', '^2.1.0', '1.2.3'. Ignored for local-path sources."
+          },
+          "description": {
+            "type": "string",
+            "description": "Human-readable description for this skill in this profile's context. Overrides the skill's own description for display purposes."
+          },
+          "enabled": {
+            "type": "boolean",
+            "default": true,
+            "description": "Whether this skill is active. Set to false to declare a skill without activating it — for example, to disable a skill inherited from a parent profile."
+          },
+          "loading": {
+            "type": "string",
+            "enum": ["eager", "deferred"],
+            "default": "deferred",
+            "description": "When the skill's full content is loaded. 'deferred' (default) loads only the skill's metadata at session start and the body on first invocation. 'eager' loads the full skill at session start."
+          },
+          "integrity": {
+            "type": "object",
+            "description": "Content integrity verification. Implementations SHOULD verify the hash when present and WARN when absent for skills fetched from external sources.",
+            "properties": {
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$",
+                "description": "Lowercase hex-encoded SHA-256 hash of the skill archive."
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false,
+        "if": {
+          "properties": { "enabled": { "const": false } },
+          "required": ["enabled"]
+        },
+        "then": {},
+        "else": { "required": ["source"] }
+      }
+    },
+    "architectural-constraints": {
+      "type": "object",
+      "description": "Declarative constraints enforcing architectural patterns, module boundaries, and structural invariants. Three enforcement levels: deterministic (linters, structural tests — cannot be overridden), review (LLM-based, can request exceptions), advisory (warnings, may be silenced).",
+      "properties": {
+        "linters": {
+          "type": "array",
+          "description": "Deterministic enforcement rules: naming conventions, module boundaries, code patterns. Violations block commits or merges.",
+          "items": {
+            "type": "object",
+            "required": ["name", "description"],
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "Linter identifier (e.g., 'module-boundary-checker', 'naming-convention')."
+              },
+              "description": {
+                "type": "string",
+                "description": "What invariant this linter enforces."
+              },
+              "enforcement": {
+                "type": "string",
+                "enum": ["block", "warn"],
+                "default": "block",
+                "description": "'block' = violations prevent merge. 'warn' = violations logged but don't prevent merge."
+              },
+              "config": {
+                "type": "object",
+                "description": "Tool-specific linter configuration (keys are tool-dependent; e.g., eslint-compatible rules, ArchUnit assertions).",
+                "additionalProperties": true
+              },
+              "source": {
+                "type": "string",
+                "description": "Where this linter is defined: 'custom' (in this harness), or a GitHub path (e.g., 'owner/repo/path/to/linter.md')."
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "structural-tests": {
+          "type": "array",
+          "description": "Programmatic tests verifying architectural invariants (e.g., ArchUnit, layered architecture tests, module isolation). Failures block deployment.",
+          "items": {
+            "type": "object",
+            "required": ["name", "description"],
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "Test identifier (e.g., 'module-isolation', 'layered-architecture')."
+              },
+              "description": {
+                "type": "string",
+                "description": "What architectural invariant this test verifies."
+              },
+              "entrypoint": {
+                "type": "string",
+                "description": "Command to run the test (e.g., 'gradle architectureTest', 'python -m pytest tests/architecture/')."
+              },
+              "enforcement": {
+                "type": "string",
+                "enum": ["block", "warn"],
+                "default": "block",
+                "description": "'block' = test failures prevent merge. 'warn' = failures logged but don't prevent merge."
+              },
+              "source": {
+                "type": "string",
+                "description": "Where this test is defined: 'custom' (in this harness), or a GitHub path."
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "review-policy": {
+          "type": "object",
+          "description": "LLM-based review policies: what patterns agents should watch for, when to flag for human review.",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": true,
+              "description": "Whether LLM review is active for this harness."
+            },
+            "model": {
+              "type": "string",
+              "description": "Model to use for review (implementation-specific; e.g., 'gpt-4', 'claude-opus')."
+            },
+            "patterns": {
+              "type": "array",
+              "description": "Architectural patterns to verify. Each pattern is a prose guideline for the review agent.",
+              "items": {
+                "type": "object",
+                "required": ["name", "rule"],
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "description": "Pattern name (e.g., 'module-cohesion', 'circular-dependency-prevention')."
+                  },
+                  "rule": {
+                    "type": "string",
+                    "description": "Prose description of what the pattern enforces and why."
+                  },
+                  "severity": {
+                    "type": "string",
+                    "enum": ["error", "warning", "info"],
+                    "default": "warning",
+                    "description": "'error' = blocks merge if reviewer detects violation. 'warning' = flagged but merge allowed. 'info' = noted but non-blocking."
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "guidance": {
+              "type": "string",
+              "description": "Optional prose guidance document describing the harness's architectural philosophy. Agents use this to calibrate reviews."
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
     "mcp-servers": {
       "type": "object",
       "description": "MCP (Model Context Protocol) server declarations. Keys are server names used to reference them in the harness. Values describe how to connect to the server.",
       "additionalProperties": {
-        "description": "An MCP server declaration. The 'transport' field discriminates between local (stdio) and remote (http/sse/ws) servers.",
+        "description": "An MCP server declaration. The 'transport' field discriminates between local (stdio) and remote (streamable-http/sse/ws) servers.",
         "oneOf": [
           {
             "title": "stdio transport",
@@ -154,20 +338,40 @@
                 "additionalProperties": {
                   "type": "string"
                 }
+              },
+              "source": {
+                "type": "string",
+                "description": "Optional provenance identifier for the server package: a registry identity in reverse-DNS form (e.g., 'io.github.owner/server') or 'owner/repo'. Declares where the server originates, for auditability. Does not change how 'command' is invoked."
+              },
+              "version": {
+                "type": "string",
+                "description": "Optional version or semver range for the server package, complementing any version pinned in 'args'."
+              },
+              "integrity": {
+                "type": "object",
+                "description": "Optional content integrity verification for the server package, where verifiable. Implementations SHOULD verify the hash when present and WARN when absent for servers fetched from external sources.",
+                "properties": {
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$",
+                    "description": "Lowercase hex-encoded SHA-256 hash of the server package archive."
+                  }
+                },
+                "additionalProperties": false
               }
             },
             "additionalProperties": false
           },
           {
-            "title": "HTTP/SSE/WebSocket transport",
+            "title": "Remote transport (streamable-http / sse / ws)",
             "description": "MCP server communicating over a network transport. Treated as untrusted remote content.",
             "type": "object",
             "required": ["transport", "url"],
             "properties": {
               "transport": {
                 "type": "string",
-                "enum": ["http", "sse", "ws"],
-                "description": "Transport type. 'http' for HTTP, 'sse' for Server-Sent Events, 'ws' for WebSocket."
+                "enum": ["streamable-http", "http", "sse", "ws"],
+                "description": "Transport type. 'streamable-http' is the canonical remote transport; 'http' is an accepted alias for it. 'sse' (Server-Sent Events) is the legacy transport, retained for compatibility and deprecated for new servers. 'ws' (WebSocket) is non-standard and implementation-specific."
               },
               "url": {
                 "type": "string",
@@ -180,6 +384,14 @@
                 "additionalProperties": {
                   "type": "string"
                 }
+              },
+              "source": {
+                "type": "string",
+                "description": "Optional provenance identifier for the server: a registry identity in reverse-DNS form (e.g., 'io.github.owner/server') or 'owner/repo'. Declares where the server originates, for auditability."
+              },
+              "version": {
+                "type": "string",
+                "description": "Optional version or semver range identifying the remote server build."
               }
             },
             "additionalProperties": false
@@ -216,7 +428,7 @@
           },
           "when": {
             "type": "string",
-            "description": "Conditional usage. Describes when this variable is needed. Example: 'When processing private GitHub repositories'."
+            "description": "Human-readable description of when this variable is needed. Displayed to users when prompting. Implementations MAY evaluate it as a condition expression (e.g., 'plugins contains data-lineage') to suppress prompting when false; when not evaluated, it is shown as informational text. Example: 'When accessing private GitHub repositories'."
           },
           "default": {
             "type": "string",
@@ -233,8 +445,8 @@
         },
         "then": {},
         "else": {
-          "properties": {
-            "default": false
+          "not": {
+            "required": ["default"]
           }
         },
         "additionalProperties": false
@@ -354,6 +566,108 @@
             }
           },
           "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "policy": {
+      "type": "object",
+      "description": "Organization or team governance constraints. A policy acts as a ceiling: it constrains what extending or consuming profiles may grant and cannot be widened by them. A document with no 'policy' section imposes no managed constraints (the current behavior). The protocol declares intent; enforcement is the implementation's responsibility. See protocol/inheritance.md for precedence semantics.",
+      "properties": {
+        "mcp-servers": {
+          "type": "object",
+          "description": "Constraints on which MCP servers may be declared.",
+          "properties": {
+            "allowed-sources": {
+              "type": "array",
+              "items": { "type": "string" },
+              "description": "Allowlist of permitted MCP server source identities or host patterns. When present, a declared server whose source/host matches none of these is rejected."
+            },
+            "denied-sources": {
+              "type": "array",
+              "items": { "type": "string" },
+              "description": "Denylist of forbidden MCP server source identities or host patterns. Deny overrides allow."
+            }
+          },
+          "additionalProperties": false
+        },
+        "plugins": {
+          "type": "object",
+          "description": "Constraints on which plugins may be installed.",
+          "properties": {
+            "allowed-sources": {
+              "type": "array",
+              "items": { "type": "string" },
+              "description": "Allowlist of permitted plugin 'owner/repo' sources or patterns."
+            },
+            "denied-sources": {
+              "type": "array",
+              "items": { "type": "string" },
+              "description": "Denylist of forbidden plugin sources or patterns. Deny overrides allow."
+            },
+            "allowed-marketplaces": {
+              "type": "array",
+              "items": { "type": "string" },
+              "description": "Allowlist of marketplaces or registries from which plugins may be fetched."
+            }
+          },
+          "additionalProperties": false
+        },
+        "skills": {
+          "type": "object",
+          "description": "Constraints on which skills may be declared.",
+          "properties": {
+            "allowed-sources": {
+              "type": "array",
+              "items": { "type": "string" },
+              "description": "Allowlist of permitted skill sources or patterns."
+            },
+            "denied-sources": {
+              "type": "array",
+              "items": { "type": "string" },
+              "description": "Denylist of forbidden skill sources or patterns. Deny overrides allow."
+            }
+          },
+          "additionalProperties": false
+        },
+        "permissions": {
+          "type": "object",
+          "description": "A ceiling on permission grants. Extending or consuming profiles MAY narrow these grants but MUST NOT widen them.",
+          "properties": {
+            "tools": {
+              "type": "object",
+              "properties": {
+                "allow": {
+                  "type": "array",
+                  "items": { "type": "string" },
+                  "description": "Maximum set of tools that may be granted. Glob patterns supported. A profile cannot grant a tool that matches none of these patterns."
+                },
+                "deny": {
+                  "type": "array",
+                  "items": { "type": "string" },
+                  "description": "Tools that are always denied regardless of profile grants. Deny overrides allow."
+                }
+              },
+              "additionalProperties": false
+            },
+            "network": {
+              "type": "object",
+              "properties": {
+                "allowed-hosts": {
+                  "type": "array",
+                  "items": { "type": "string" },
+                  "description": "Maximum set of network hosts that may be contacted. A profile cannot allow a host that matches none of these patterns."
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        },
+        "require-integrity": {
+          "type": "boolean",
+          "default": false,
+          "description": "When true, integrity verification is mandatory for all plugins, skills, and MCP server packages. Declarations without a verifiable integrity hash are rejected."
         }
       },
       "additionalProperties": false
