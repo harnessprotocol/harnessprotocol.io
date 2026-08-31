@@ -9,8 +9,23 @@ const config = {
   url: 'https://harnessprotocol.io',
   baseUrl: '/',
 
+  headTags: [
+    {
+      tagName: 'link',
+      attributes: { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
+    },
+    {
+      tagName: 'link',
+      attributes: {
+        rel: 'preconnect',
+        href: 'https://fonts.gstatic.com',
+        crossorigin: 'anonymous',
+      },
+    },
+  ],
+
   stylesheets: [
-    'https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap',
+    'https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&display=swap',
   ],
 
   organizationName: 'harnessprotocol',
@@ -73,7 +88,7 @@ const config = {
         logo: {
           alt: 'Harness Protocol',
           src: 'img/logo-mark-light.svg',
-          srcDark: 'img/logo.svg',
+          srcDark: 'img/logo-mark-dark.svg',
           height: 28,
         },
         items: [
