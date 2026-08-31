@@ -12,6 +12,7 @@ on:
       - 'sidebars.js'
       - 'package.json'
       - 'package-lock.json'
+      - 'wrangler.jsonc'
       - '.github/workflows/deploy-site.yml'
   workflow_dispatch:
 
@@ -39,9 +40,9 @@ jobs:
       - name: Build
         run: npm run build
 
-      - name: Deploy to Cloudflare Pages
+      - name: Deploy to Cloudflare Workers
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy build --project-name=harness-protocol --branch main
+          command: deploy

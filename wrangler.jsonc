@@ -1,0 +1,13 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "harness-protocol",
+  "compatibility_date": "2025-01-01",
+  "assets": {
+    "directory": "./build",
+    "not_found_handling": "404-page"
+  },
+  "routes": [
+    { "pattern": "harnessprotocol.io", "custom_domain": true },
+    { "pattern": "harnessprotocol.ai", "custom_domain": true }
+  ]
+}
