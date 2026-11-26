@@ -147,6 +147,19 @@ const config = {
               },
             ],
           },
+          {
+            title: 'Contact',
+            items: [
+              {
+                label: 'contact@harnessprotocol.io',
+                href: 'mailto:contact@harnessprotocol.io',
+              },
+              {
+                label: 'security@harnessprotocol.io',
+                href: 'mailto:security@harnessprotocol.io',
+              },
+            ],
+          },
         ],
         copyright: `Harness Protocol contributors · Apache 2.0 · ${new Date().getFullYear()}`,
       },
