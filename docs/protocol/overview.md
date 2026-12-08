@@ -10,7 +10,7 @@ The Harness Protocol defines a YAML document format (`harness.yaml`) and a set o
 
 **Completeness** — A single file should capture everything needed to reproduce an AI coding setup: what plugins are installed, what tools are available via MCP, what environment the agent expects, how the agent should behave, and what it's allowed to do.
 
-**Portability** — The format is tool-agnostic. A `harness.yaml` written for Claude Code should be readable by a Copilot integration, a Cursor plugin, or any future tool that adopts the spec.
+**Portability** — The format is tool-agnostic. A `harness.yaml` written for Claude Code should be readable by a Copilot integration, a Grok Build plugin, or any future tool that adopts the spec.
 
 **Layered adoption** — Tools can adopt the spec incrementally. Schema-layer validation (parsing + validating `harness.yaml`) has zero runtime dependencies. Exchange and Registry layers are optional infrastructure a tool can add later.
 
