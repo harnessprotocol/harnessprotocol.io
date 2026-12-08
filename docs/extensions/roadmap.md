@@ -37,7 +37,7 @@ The following extension points are under design. They are not part of v1.
 | Extension | Status | Description |
 |-----------|--------|-------------|
 | `hooks` | Sketch | Lifecycle hooks: session-start, session-end, pre-tool, post-tool |
-| `compiler-targets` | Sketch | Target-specific overrides for Claude Code, Copilot, Cursor, etc. |
+| `compiler-targets` | Sketch | Target-specific overrides for Claude Code, Copilot, Grok Build, etc. |
 | Exchange (AirDrop) | Sketch | Local peer-to-peer sharing via QR code or direct URL |
 | Registry v2 | Planned | Hosted discovery with publisher vetting |
 | Registry v3 | Future | Full marketplace with ratings, analytics, and paid tiers |
