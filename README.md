@@ -35,6 +35,7 @@ metadata:
 
 | You want to | Go to |
 |---|---|
+| Try the protocol | [Quickstart](https://harnessprotocol.io/docs/getting-started/quickstart) |
 | Read the specification | [harnessprotocol.io/docs](https://harnessprotocol.io/docs/) |
 | Propose a change to the protocol | [harnessprotocol/harness-protocol](https://github.com/harnessprotocol/harness-protocol) |
 | Fix wording on a docs page | [harness-protocol `website/content/docs/`](https://github.com/harnessprotocol/harness-protocol/tree/main/website/content/docs) |

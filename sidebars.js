@@ -7,6 +7,7 @@ module.exports = {
       "type": "category",
       "label": "Getting Started",
       "items": [
+        "getting-started/quickstart",
         "getting-started/examples"
       ],
       "link": {

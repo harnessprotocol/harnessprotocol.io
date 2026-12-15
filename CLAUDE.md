@@ -35,6 +35,8 @@ npm run sync-spec -- ../harness-protocol   # copy docs and schemas from a spec c
 - The spec repository's docs are MDX written for another site generator. `sync-spec.mjs`
   converts its `Callout`, `Cards` and `Tabs` components and throws on one it does not know.
   A new component there needs a conversion here.
+- Dark theme tokens sit on `html[data-theme='dark']`. The build emits a display-p3 `:root`
+  copy of the light tokens, which beats a bare `[data-theme='dark']` on P3 screens.
 - `onBrokenLinks: 'throw'` — the build fails on a broken internal link. When a synced page
   moves, add its old path to `static/_redirects`.
 - "Edit this page" links point at the spec repository, not this one.

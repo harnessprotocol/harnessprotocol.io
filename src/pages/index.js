@@ -1,40 +1,42 @@
 import React, {useEffect, useRef, useState} from 'react';
 import Link from '@docusaurus/Link';
 import Layout from '@theme/Layout';
-import {Highlight, themes} from 'prism-react-renderer';
+import {Highlight} from 'prism-react-renderer';
+import codeThemes from '../prismThemes';
 
 const harnessExample = `$schema: https://harnessprotocol.io/schema/v1/harness.schema.json
 version: "1"
 
 metadata:
-  name: data-engineer
-  description: SQL, dbt, and data pipeline workflows.
-
-plugins:
-  - name: data-lineage
-    source: harnessprotocol/harness-kit
+  name: my-project
+  description: Shared agent setup for this repository.
 
 mcp-servers:
-  postgres:
+  filesystem:
     transport: stdio
-    command: uvx
-    args: [mcp-server-postgres]`;
+    command: npx
+    args: ["-y", "@modelcontextprotocol/server-filesystem", "."]
 
-const principles = [
+permissions:
+  tools:
+    deny: ["mcp__*__delete_*"]`;
+
+const steps = [
   {
-    title: 'Portable by default',
-    description:
-      'The format belongs to you, not to a particular editor or agent runtime.',
+    title: 'Validate',
+    command: 'npx @harnessprotocol/cli validate harness.yaml',
+    description: 'Checks the file against the v1 schema.',
   },
   {
-    title: 'Complete enough to reproduce',
+    title: 'Preview',
+    command: 'npx @harnessprotocol/cli apply harness.yaml',
     description:
-      'Plugins, skills, MCP servers, environment, instructions, and permissions travel together.',
+      'Lists the config files it would write for each tool, and warns where a tool cannot enforce a permission. Nothing changes on disk.',
   },
   {
-    title: 'Plain text and reviewable',
-    description:
-      'Keep it in dotfiles, discuss it in a pull request, and validate it before it runs.',
+    title: 'Apply',
+    command: 'npx @harnessprotocol/cli apply harness.yaml --yes',
+    description: 'Writes those files.',
   },
 ];
 
@@ -44,7 +46,7 @@ const layers = [
     version: 'v1',
     status: 'Stable',
     description:
-      'The harness.yaml format, JSON Schema validation, security model, and plugin manifest.',
+      'The harness.yaml format, its validation and security rules, and the plugin manifest.',
     to: '/docs/specification',
     current: true,
   },
@@ -53,7 +55,7 @@ const layers = [
     version: 'v2',
     status: 'Accepted',
     description:
-      'Signed, consent-first sharing of a fragment from one person to another.',
+      'Send a fragment to another person as a signed offer they preview before applying.',
     to: '/docs/specification/exchange',
     current: true,
   },
@@ -61,8 +63,7 @@ const layers = [
     name: 'Registry',
     version: 'v2',
     status: 'In review',
-    description:
-      'Hosted discovery, integrity hashes, and a transparency log.',
+    description: 'Hosted search, integrity hashes and a transparency log.',
     to: '/docs/specification/registry',
   },
 ];
@@ -109,7 +110,7 @@ function CodeArtifact() {
               : 'Copy'}
         </button>
       </div>
-      <Highlight code={harnessExample} language="yaml" theme={themes.dracula}>
+      <Highlight code={harnessExample} language="yaml" theme={codeThemes.dark}>
         {({tokens, getTokenProps}) => (
           <pre className="home-artifact__code">
             <code>
@@ -140,25 +141,22 @@ function Hero() {
     <header className="home-hero">
       <div className="home-shell home-hero__layout">
         <div className="home-hero__copy">
-          <p className="home-status">
-            <span>Open specification</span>
-            <span aria-hidden="true">·</span>
-            <span>Schema v1</span>
-          </p>
-          <h1>One portable format for your coding agent setup.</h1>
+          <h1>One portable format for your coding agent setup</h1>
           <p className="home-hero__lede">
-            Describe tools, context, and permissions once in a validated{' '}
-            <code>harness.yaml</code>. Any compatible harness can read it.
+            Describe your agent’s tools, context and permissions once in{' '}
+            <code>harness.yaml</code>. harness-kit, the reference implementation,
+            turns it into config for Claude Code, GitHub Copilot, Codex and
+            other tools.
           </p>
           <div className="home-actions">
-            <Link className="home-button home-button--primary" to="/docs/getting-started">
-              Read the specification
+            <Link
+              className="home-button home-button--primary"
+              to="/docs/getting-started/quickstart">
+              Write your first harness.yaml
               <ArrowIcon />
             </Link>
-            <Link
-              className="home-button home-button--quiet"
-              href="https://github.com/harnessprotocol/harness-protocol">
-              View on GitHub
+            <Link className="home-button home-button--quiet" to="/docs/specification">
+              Read the specification
             </Link>
           </div>
         </div>
@@ -168,25 +166,34 @@ function Hero() {
   );
 }
 
-function Principles() {
+function TryIt() {
   return (
     <section className="home-section">
-      <div className="home-shell home-principles">
+      <div className="home-shell home-steps">
         <div className="home-section__intro">
-          <h2>A shared contract between people and tools.</h2>
+          <h2>Try it on your own project</h2>
           <p>
-            Harness Protocol standardizes the setup layer without prescribing
-            the runtime behind it.
+            Save the file above as <code>harness.yaml</code> and run these with
+            Node.js 24 or later. You can also check a file with any JSON Schema
+            validator.
+          </p>
+          <p>
+            <Link href="https://github.com/harnessprotocol/harness-kit">
+              harness-kit on GitHub
+            </Link>
           </p>
         </div>
-        <div className="home-principles__list">
-          {principles.map((principle) => (
-            <article key={principle.title} className="home-principle">
-              <h3>{principle.title}</h3>
-              <p>{principle.description}</p>
-            </article>
+        <ol className="home-steps__list">
+          {steps.map((step) => (
+            <li key={step.title} className="home-step">
+              <h3>{step.title}</h3>
+              <div>
+                <code className="home-step__command">{step.command}</code>
+                <p>{step.description}</p>
+              </div>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   );
@@ -197,7 +204,7 @@ function ProtocolLayers() {
     <section className="home-section home-section--tinted">
       <div className="home-shell">
         <div className="home-section__intro home-section__intro--wide">
-          <h2>Adopt only the layer you need.</h2>
+          <h2>Adopt only the layer you need</h2>
           <p>
             Schema is stable and validates locally. Exchange and Registry
             build on it without changing harness.yaml.
@@ -233,12 +240,16 @@ function StartHere() {
     <section className="home-start">
       <div className="home-shell home-start__layout">
         <div>
-          <h2>Start with a five-line profile.</h2>
-          <p>Add only what your setup actually needs.</p>
+          <h2>Start with a five-line file</h2>
+          <p>Add only what your setup needs.</p>
         </div>
         <div className="home-start__links">
+          <Link to="/docs/getting-started/quickstart">
+            Quickstart
+            <ArrowIcon />
+          </Link>
           <Link to="/docs/getting-started/examples">
-            Minimal example
+            Examples
             <ArrowIcon />
           </Link>
           <Link href="https://harnessprotocol.io/schema/v1/harness.schema.json">
@@ -258,7 +269,7 @@ export default function Home() {
       description="Harness Protocol is an open specification for portable coding-agent configuration.">
       <main className="home-main">
         <Hero />
-        <Principles />
+        <TryIt />
         <ProtocolLayers />
         <StartHere />
       </main>
