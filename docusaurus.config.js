@@ -117,6 +117,7 @@ const config = {
           {
             title: 'Spec',
             items: [
+              { label: 'Quickstart', to: '/docs/getting-started/quickstart' },
               { label: 'Overview', to: '/docs/getting-started' },
               { label: 'Profile Schema', to: '/docs/specification/profile-schema' },
               { label: 'Security', to: '/docs/security' },
@@ -177,8 +178,8 @@ const config = {
         copyright: `Harness Protocol contributors · Apache 2.0 · ${new Date().getFullYear()}`,
       },
       prism: {
-        theme: require('prism-react-renderer').themes.github,
-        darkTheme: require('prism-react-renderer').themes.dracula,
+        theme: require('./src/prismThemes').light,
+        darkTheme: require('./src/prismThemes').dark,
         additionalLanguages: ['bash', 'json', 'yaml'],
       },
     }),

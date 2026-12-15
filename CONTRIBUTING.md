@@ -11,7 +11,7 @@ copied here.
 |---|---|
 | A new field, a behavior change, anything normative | A HEP in the spec repository. See its [CONTRIBUTING.md](https://github.com/harnessprotocol/harness-protocol/blob/main/CONTRIBUTING.md). |
 | A typo or unclear sentence on a docs page | A pull request to [`website/content/docs/`](https://github.com/harnessprotocol/harness-protocol/tree/main/website/content/docs) in the spec repository. |
-| A JSON Schema | A pull request to `schema/` in the spec repository. |
+| A JSON Schema | A HEP in the spec repository. The schema lives in `schema/draft/`. |
 | The homepage, styling, navigation, redirects, build or deploy | A pull request here. |
 | A bug in harness-kit | [harnessprotocol/harness-kit](https://github.com/harnessprotocol/harness-kit/issues). |
 

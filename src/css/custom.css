@@ -43,7 +43,9 @@
   --ifm-font-weight-bold: 600;
 }
 
-[data-theme='dark'] {
+/* The html prefix is load-bearing: the build emits a display-p3 :root copy of
+   these tokens, and Infima sets its own dark background on html[data-theme]. */
+html[data-theme='dark'] {
   --ifm-color-primary: oklch(72% 0.13 256);
   --ifm-color-primary-dark: oklch(66% 0.15 256);
   --ifm-color-primary-darker: oklch(61% 0.16 256);
@@ -416,6 +418,16 @@ button:focus-visible {
   font-size: 0.85rem;
 }
 
+[class*='searchHint'] {
+  color: var(--hp-muted);
+}
+
+.table-of-contents code {
+  border: 0;
+  background: transparent;
+  color: inherit;
+}
+
 /* Homepage */
 .home-main {
   overflow: hidden;
@@ -439,19 +451,6 @@ button:focus-visible {
 
 .home-hero__copy {
   max-width: 37rem;
-}
-
-.home-status {
-  display: flex;
-  gap: 0.55rem;
-  margin: 0 0 1.5rem;
-  color: var(--hp-muted);
-  font-size: 0.83rem;
-  font-weight: 500;
-}
-
-.home-status span:first-child {
-  color: var(--hp-blue-dark);
 }
 
 .home-hero h1 {
@@ -651,10 +650,10 @@ button:focus-visible {
   background: var(--hp-surface);
 }
 
-.home-principles {
+.home-steps {
   display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(28rem, 1.2fr);
-  gap: clamp(4rem, 10vw, 10rem);
+  grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+  gap: clamp(3rem, 7vw, 7rem);
 }
 
 .home-section__intro {
@@ -693,27 +692,47 @@ button:focus-visible {
   margin: 0 0 0.25rem;
 }
 
-.home-principles__list {
-  border-top: 1px solid var(--hp-line);
+.home-section__intro p code {
+  border: 0;
+  background: var(--hp-blue-wash);
+  color: var(--hp-blue-dark);
 }
 
-.home-principle {
+.home-steps__list {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--hp-line);
+  list-style: none;
+}
+
+.home-step {
   display: grid;
-  grid-template-columns: minmax(10rem, 0.75fr) minmax(0, 1.25fr);
-  gap: 2rem;
+  grid-template-columns: 6rem minmax(0, 1fr);
+  gap: 1.5rem;
   padding: 1.7rem 0;
   border-bottom: 1px solid var(--hp-line);
 }
 
-.home-principle h3 {
+.home-step h3 {
   margin: 0;
   color: var(--hp-ink);
   font-size: 1rem;
-  letter-spacing: -0.015em;
 }
 
-.home-principle p {
-  margin: 0;
+.home-step__command {
+  display: block;
+  border: 0;
+  border-radius: 7px;
+  background: var(--hp-code);
+  color: var(--hp-code-text);
+  padding: 0.7rem 0.9rem;
+  font-size: 0.82rem;
+  overflow-wrap: anywhere;
+}
+
+.home-step p {
+  margin: 0.65rem 0 0;
   color: var(--hp-muted);
   font-size: 0.96rem;
   line-height: 1.6;
@@ -877,14 +896,24 @@ button:focus-visible {
 
 .footer__links {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 3rem;
+  margin-inline: 0;
 }
 
 .footer__col {
   width: auto;
+  min-width: 0;
   max-width: none;
   padding: 0;
+}
+
+.footer__link-item {
+  overflow-wrap: anywhere;
+}
+
+.footer__link-item[href^='mailto:'] svg {
+  display: none;
 }
 
 @media (max-width: 996px) {
@@ -893,7 +922,7 @@ button:focus-visible {
   }
 
   .home-hero__layout,
-  .home-principles {
+  .home-steps {
     grid-template-columns: 1fr;
   }
 
@@ -917,7 +946,7 @@ button:focus-visible {
     min-height: 0;
   }
 
-  .home-principles {
+  .home-steps {
     gap: 3rem;
   }
 
@@ -962,10 +991,12 @@ button:focus-visible {
   }
 
   .home-artifact__code {
-    font-size: 0.69rem;
+    font-size: 0.75rem;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
   }
 
-  .home-principle {
+  .home-step {
     grid-template-columns: 1fr;
     gap: 0.65rem;
   }
@@ -1022,6 +1053,10 @@ button:focus-visible {
     margin-bottom: 0;
   }
 
+  .footer__col:last-child {
+    grid-column: 1 / -1;
+  }
+
   .footer__copyright {
     margin-top: 2rem;
   }
@@ -1030,8 +1065,21 @@ button:focus-visible {
 @media (pointer: coarse) {
   .home-button,
   .home-start__links a,
+  .home-artifact__copy,
   .menu__link {
     min-height: 2.75rem;
+  }
+
+  .navbar__toggle {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .footer__link-item {
+    display: inline-block;
+    padding-block: 0.35rem;
   }
 }
 
@@ -1088,7 +1136,7 @@ button:focus-visible {
     --hp-success: #46c06e;
   }
 
-  [data-theme='dark'] {
+  html[data-theme='dark'] {
     --ifm-color-primary: #6ca7f5;
     --ifm-color-primary-dark: #4f93ec;
     --ifm-color-primary-darker: #3983e1;
