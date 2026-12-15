@@ -1,9 +1,8 @@
 name: Dependabot Auto-Merge
 
 # Merges Dependabot patch and minor updates once CI passes, and flags majors for a
-# human. This private repo cannot have branch protection on the current plan, so
-# GitHub's native auto-merge would merge before CI ran. Instead this workflow runs
-# the CI workflow itself (workflow_call) and merges only after it passes.
+# human. This workflow runs the CI workflow itself (workflow_call) and merges only
+# after it passes.
 #
 # A merge pushed with GITHUB_TOKEN does not trigger the push-based deploy, so the
 # merge job dispatches Deploy Site explicitly (workflow_dispatch is the exception).
@@ -27,7 +26,7 @@ jobs:
     # force-push, which turns it into the actor of a PR it did not write.
     if: github.event.pull_request.user.login == 'dependabot[bot]'
     runs-on: ubuntu-latest
-    # Private repo: fetch-metadata lists the PR's commits, which needs this.
+    # fetch-metadata lists the PR's commits, which needs pull-requests: read.
     permissions:
       contents: read
       pull-requests: read

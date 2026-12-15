@@ -1,0 +1,22 @@
+name: Website problem
+description: A broken page, link, layout or build on harnessprotocol.io.
+labels: [bug]
+body:
+  - type: input
+    id: url
+    attributes:
+      label: Page
+      placeholder: https://harnessprotocol.io/docs/...
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What is wrong
+      description: What you saw and what you expected. A screenshot helps.
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device
