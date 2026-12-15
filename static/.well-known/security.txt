@@ -1,0 +1,5 @@
+Contact: mailto:security@harnessprotocol.io
+Expires: 2027-12-01T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://harnessprotocol.io/.well-known/security.txt
+Policy: https://github.com/harnessprotocol/harness-protocol/blob/main/SECURITY.md

@@ -1,5 +1,16 @@
-# Internal redirects for the Harness Protocol site.
-# Both harnessprotocol.io and harnessprotocol.ai are custom domains
-# on the harness-protocol Worker (see wrangler.jsonc).
+# Old documentation paths, kept so existing links still land on the right page.
 
-/docs /docs/intro 301
+/docs/intro /docs/getting-started 301
+/docs/protocol/overview /docs/specification 301
+/docs/protocol/profile-schema /docs/specification/profile-schema 301
+/docs/protocol/plugins /docs/specification/profile-schema 301
+/docs/protocol/mcp-servers /docs/specification/mcp-declarations 301
+/docs/protocol/instructions /docs/specification/instructions 301
+/docs/protocol/environment /docs/specification/environment 301
+/docs/protocol/fragments /docs/specification/fragments 301
+/docs/protocol/inheritance /docs/specification/inheritance 301
+/docs/protocol/plugin-manifest /docs/specification/plugin-manifest 301
+/docs/examples/minimal /docs/getting-started/examples 301
+/docs/examples/data-engineer /docs/getting-started/examples 301
+/docs/extensions/roadmap /docs/extensions 301
+/blog /docs/getting-started 301

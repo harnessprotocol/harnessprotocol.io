@@ -18,13 +18,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
 
       - name: Install dependencies
@@ -32,3 +32,36 @@ jobs:
 
       - name: Build
         run: npm run build
+
+  # docs/, sidebars.js and static/schema/ are copies of the spec repository. Run the
+  # sync again from the commit recorded in spec-ref.json and fail on any difference,
+  # so a hand edit here cannot make the site disagree with the spec.
+  spec-sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Read the recorded spec commit
+        id: ref
+        run: echo "commit=$(jq -r .commit spec-ref.json)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: harnessprotocol/harness-protocol
+          ref: ${{ steps.ref.outputs.commit }}
+          path: .spec
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+
+      - name: Sync and compare
+        run: |
+          node scripts/sync-spec.mjs .spec
+          rm -rf .spec
+          git add -A
+          git diff --cached --exit-code

@@ -1,0 +1,19 @@
+---
+title: Specification
+description: The normative harness.yaml field reference and application semantics for Harness Protocol v1.
+---
+
+
+The Specification section contains the normative documents for the Harness Protocol v1 Schema layer. These documents define the `harness.yaml` format, how harness files are applied to AI coding sessions, and how plugins and MCP servers are resolved.
+
+- [Profile Schema](/docs/specification/profile-schema): Complete harness.yaml field reference — all top-level sections, field types, and validation rules.
+- [MCP Declarations](/docs/specification/mcp-declarations): MCP server transport types, variable substitution, lifecycle semantics, and security rules.
+- [Instructions](/docs/specification/instructions): Instruction slots, content sources (file://, inline), and import modes.
+- [Environment](/docs/specification/environment): Environment variable declarations, required/optional semantics, and sensitive data handling.
+- [Fragments](/docs/specification/fragments): kind: fragment — partial harness documents designed for composition in the Exchange layer.
+- [Inheritance](/docs/specification/inheritance): extends resolution order, per-section merge rules, and cycle detection.
+- [Application Semantics](/docs/specification/application): The 7-step application pipeline from parsing to effective configuration.
+- [Source Resolution](/docs/specification/source-resolution): Algorithm for resolving owner/repo and local path references to harness files.
+- [Plugin Manifest](/docs/specification/plugin-manifest): The plugin.json format that plugin authors use to declare what their plugin provides.
+- [Exchange (v2)](/docs/specification/exchange): The signed offer envelope and consent-first Offer→Preview→Accept/Edit/Reject→Apply flow for peer-to-peer fragment sharing.
+- [Registry (v2 draft)](/docs/specification/registry): Hosted discovery — indexing public owner/repo content, search, SHA-256 integrity hashing, and the transparency log.

@@ -62,12 +62,12 @@ const config = {
       ({
         docs: {
           sidebarPath: './sidebars.js',
-          editUrl: 'https://github.com/harnessprotocol/harnessprotocol.io/tree/main/',
+          // docs/ is copied from the spec repository by scripts/sync-spec.mjs,
+          // so "Edit this page" goes to the source file there.
+          editUrl: ({docPath}) =>
+            `https://github.com/harnessprotocol/harness-protocol/edit/main/website/content/docs/${docPath}`,
         },
-        blog: {
-          showReadingTime: true,
-          editUrl: 'https://github.com/harnessprotocol/harnessprotocol.io/tree/main/',
-        },
+        blog: false,
         theme: {
           customCss: './src/css/custom.css',
         },
@@ -78,6 +78,7 @@ const config = {
   themeConfig:
     /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
     ({
+      image: 'img/social-card.png',
       colorMode: {
         defaultMode: 'light',
         disableSwitch: false,
@@ -116,9 +117,9 @@ const config = {
           {
             title: 'Spec',
             items: [
-              { label: 'Overview', to: '/docs/intro' },
-              { label: 'Profile Schema', to: '/docs/protocol/profile-schema' },
-              { label: 'Security', to: '/docs/security/threat-model' },
+              { label: 'Overview', to: '/docs/getting-started' },
+              { label: 'Profile Schema', to: '/docs/specification/profile-schema' },
+              { label: 'Security', to: '/docs/security' },
             ],
           },
           {
@@ -132,14 +133,26 @@ const config = {
                 label: 'plugin.schema.json',
                 href: 'https://harnessprotocol.io/schema/v1/plugin.schema.json',
               },
+              {
+                label: 'exchange.schema.json',
+                href: 'https://harnessprotocol.io/schema/v2/exchange.schema.json',
+              },
             ],
           },
           {
             title: 'More',
             items: [
               {
-                label: 'GitHub',
+                label: 'Specification on GitHub',
                 href: 'https://github.com/harnessprotocol/harness-protocol',
+              },
+              {
+                label: 'Changelog',
+                href: 'https://github.com/harnessprotocol/harness-protocol/blob/main/CHANGELOG.md',
+              },
+              {
+                label: 'Website source',
+                href: 'https://github.com/harnessprotocol/harnessprotocol.io',
               },
               {
                 label: 'harness-kit',

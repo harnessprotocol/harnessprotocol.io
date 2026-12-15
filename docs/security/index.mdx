@@ -1,0 +1,18 @@
+---
+title: Security
+description: Threat model, trust boundaries, secrets handling, permission model, and integrity verification for Harness Protocol v1.
+---
+
+
+The Security section defines the threat model and security properties that all conformant implementations must uphold. It covers the trust hierarchy between spec, implementations, profiles, and remote content; rules for handling sensitive environment variables; the permission model; and the instruction injection threat specific to AI coding agents.
+
+- [Threat Model](/docs/security/threat-model): Threat categories, attack surfaces, and the security design decisions behind the protocol.
+- [Trust Boundaries](/docs/security/trust-boundaries): Trust hierarchy between the spec, implementations, harness profiles, and remote content.
+- [Secrets Handling](/docs/security/secrets): Sensitive variable declaration, storage patterns, and what implementations must never do.
+- [Permission Model](/docs/security/permissions): Permission modes, tool allow/deny lists, and how permissions compose across extends chains.
+- [Integrity Verification](/docs/security/integrity): SHA-256 content integrity for plugins and remote sources — verification requirements and failure modes.
+- [Instruction Injection](/docs/security/instruction-injection): The instruction injection threat unique to AI coding agents and the mitigations the protocol defines.
+- [Skill Behavioral Injection](/docs/security/skill-injection): Skill files as a vector for persistent behavioral modification — marketing directives, persona changes, and out-of-scope data observation.
+- [Exchange Security (v2)](/docs/security/exchange): Threat model for the Exchange layer — authenticity, consent, and confidentiality of peer-to-peer offers.
+- [Registry Security (v2 draft)](/docs/security/registry): Threat model for the Registry layer — index poisoning, content tampering, silent delisting, and why the registry is not a trust anchor.
+- [Crypto Map](/docs/security/crypto-map): How SHA-256 integrity, Exchange's ed25519 identity, and minisign publisher signing compose — orthogonal, not redundant.

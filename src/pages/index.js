@@ -29,7 +29,7 @@ const principles = [
   {
     title: 'Complete enough to reproduce',
     description:
-      'Plugins, MCP servers, environment, instructions, and permissions travel together.',
+      'Plugins, skills, MCP servers, environment, instructions, and permissions travel together.',
   },
   {
     title: 'Plain text and reviewable',
@@ -42,27 +42,28 @@ const layers = [
   {
     name: 'Schema',
     version: 'v1',
-    status: 'Available now',
+    status: 'Stable',
     description:
       'The harness.yaml format, JSON Schema validation, security model, and plugin manifest.',
-    to: '/docs/intro',
+    to: '/docs/specification',
     current: true,
   },
   {
     name: 'Exchange',
     version: 'v2',
-    status: 'Planned',
+    status: 'Accepted',
     description:
-      'Publish, fetch, and compose harnesses across tools and teams.',
-    to: '/docs/extensions/roadmap',
+      'Signed, consent-first sharing of a fragment from one person to another.',
+    to: '/docs/specification/exchange',
+    current: true,
   },
   {
     name: 'Registry',
-    version: 'v2 / v3',
-    status: 'Planned',
+    version: 'v2',
+    status: 'In review',
     description:
-      'Discovery, version resolution, and integrity verification.',
-    to: '/docs/extensions/roadmap',
+      'Hosted discovery, integrity hashes, and a transparency log.',
+    to: '/docs/specification/registry',
   },
 ];
 
@@ -128,7 +129,7 @@ function CodeArtifact() {
         <span className="home-artifact__valid">
           <span aria-hidden="true" /> Valid v1 profile
         </span>
-        <Link to="/docs/protocol/profile-schema">Schema reference</Link>
+        <Link to="/docs/specification/profile-schema">Schema reference</Link>
       </div>
     </div>
   );
@@ -150,7 +151,7 @@ function Hero() {
             <code>harness.yaml</code>. Any compatible harness can read it.
           </p>
           <div className="home-actions">
-            <Link className="home-button home-button--primary" to="/docs/intro">
+            <Link className="home-button home-button--primary" to="/docs/getting-started">
               Read the specification
               <ArrowIcon />
             </Link>
@@ -198,8 +199,8 @@ function ProtocolLayers() {
         <div className="home-section__intro home-section__intro--wide">
           <h2>Adopt only the layer you need.</h2>
           <p>
-            Schema is ready now. Exchange and registry infrastructure can
-            follow without blocking local validation.
+            Schema is stable and validates locally. Exchange and Registry
+            build on it without changing harness.yaml.
           </p>
         </div>
         <div className="home-layers">
@@ -236,7 +237,7 @@ function StartHere() {
           <p>Add only what your setup actually needs.</p>
         </div>
         <div className="home-start__links">
-          <Link to="/docs/examples/minimal">
+          <Link to="/docs/getting-started/examples">
             Minimal example
             <ArrowIcon />
           </Link>

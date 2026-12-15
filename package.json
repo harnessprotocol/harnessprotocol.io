@@ -1,5 +1,6 @@
 {
   "name": "harness-protocol-site",
+  "license": "Apache-2.0",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -7,9 +8,9 @@
     "start": "docusaurus start",
     "build": "docusaurus build",
     "swizzle": "docusaurus swizzle",
-    "deploy": "docusaurus deploy",
     "clear": "docusaurus clear",
-    "serve": "docusaurus serve"
+    "serve": "docusaurus serve",
+    "sync-spec": "node scripts/sync-spec.mjs"
   },
   "dependencies": {
     "@docusaurus/core": "^3.10.2",
@@ -37,11 +38,12 @@
     ]
   },
   "engines": {
-    "node": ">=18.0"
+    "node": ">=22.12"
   },
   "overrides": {
     "serialize-javascript": ">=7.0.3",
     "tinypool": ">=2.1.2 <3.0.0",
-    "websocket-driver": "^0.8.3"
+    "websocket-driver": "^0.8.3",
+    "css-what": ">=8.1.0"
   }
 }

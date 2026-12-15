@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Question or proposal about the protocol
+    url: https://github.com/harnessprotocol/harness-protocol/issues
+    about: Spec questions, schema changes and HEPs belong in the spec repository.
+  - name: Wording on a docs page
+    url: https://github.com/harnessprotocol/harness-protocol/tree/main/website/content/docs
+    about: Docs pages are written in the spec repository and copied here.
+  - name: Security vulnerability
+    url: https://github.com/harnessprotocol/harnessprotocol.io/security/advisories/new
+    about: Report vulnerabilities privately, not in a public issue.

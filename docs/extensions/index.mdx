@@ -1,0 +1,31 @@
+---
+title: Extensions
+description: The x- prefix convention, extension points, the HEP governance process, and the remaining pre-HEP v2 design sketches.
+---
+
+
+Extensions define how the Harness Protocol can grow beyond v1 without breaking existing implementations. The `x-` prefix reserves namespace for implementation-specific fields and future HEPs (Harness Enhancement Proposals).
+
+- [Extension Points](/docs/extensions/extension-points): x- prefix convention, reserved fields, schema versioning, backward compatibility guarantees, and the HEP process.
+
+## Promoted to the specification
+
+:::info[Now normative]
+
+The Exchange and Registry layers began as the design sketches below and have been promoted into the normative specification through the HEP process. See the specification pages for the authoritative definitions.
+
+:::
+
+- [Exchange (v2)](/docs/specification/exchange): Now specified: the signed offer envelope and consent-first peer-to-peer sharing flow (HEP-7).
+- [Registry (v2)](/docs/specification/registry): Now specified: hosted discovery, integrity hashing, and the transparency log (HEP-8).
+
+## v2 Design Sketches
+
+:::info[Pre-HEP status]
+
+The documents below describe intended v2 functionality. They are design sketches, not normative specifications. Details will change during the HEP process.
+
+:::
+
+- [Hooks](/docs/extensions/hooks): Pre/post-apply hooks for running shell commands at lifecycle points in the application pipeline.
+- [Compiler Targets](/docs/extensions/compiler-targets): Tool-specific compilation from harness.yaml to native formats (Claude Code, Cursor, Copilot).
