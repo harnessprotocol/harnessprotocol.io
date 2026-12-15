@@ -11,6 +11,9 @@ metadata:
   name: my-project
   description: Shared agent setup for this repository.
 
+instructions:
+  operational: Run the project tests before proposing changes.
+
 mcp-servers:
   filesystem:
     transport: stdio
@@ -25,17 +28,17 @@ const steps = [
   {
     title: 'Validate',
     command: 'npx @harnessprotocol/cli validate harness.yaml',
-    description: 'Checks the file against the v1 schema.',
+    description: 'Checks the v1 schema, names and environment declarations.',
   },
   {
     title: 'Preview',
-    command: 'npx @harnessprotocol/cli apply harness.yaml',
+    command: 'npx @harnessprotocol/cli apply harness.yaml --target claude-code',
     description:
-      'Lists the config files it would write for each tool, and warns where a tool cannot enforce a permission. Nothing changes on disk.',
+      'Preview the Claude Code files. Substitute your tool in both commands and review any skipped settings.',
   },
   {
     title: 'Apply',
-    command: 'npx @harnessprotocol/cli apply harness.yaml --yes',
+    command: 'npx @harnessprotocol/cli apply harness.yaml --target claude-code --yes',
     description: 'Writes those files.',
   },
 ];
