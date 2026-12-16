@@ -103,6 +103,29 @@ function convert(source, file) {
     const imports = "import Tabs from '@theme/Tabs';\nimport TabItem from '@theme/TabItem';\n";
     text = text.replace(/^(---\n[\s\S]*?\n---\n)/, `$1\n${imports}`);
   }
+  // The spec tracks the next CLI. Keep the live site usable with the
+  // published version until its successor has passed the registry smoke test.
+  if (file === 'getting-started/quickstart.mdx') {
+    const heading = '## 3. Preview, then apply';
+    if (!text.includes(heading)) throw new Error('Review the CLI compatibility note before syncing');
+    const [intro, development] = text.split(heading);
+    text = intro + [
+      '## 3. Preview with CLI 0.19.0',
+      '',
+      'Use an empty test directory containing only your validated `harness.yaml`. Preview the files, then write them if the preview looks right.',
+      '',
+      '```bash',
+      'npx @harnessprotocol/cli@0.19.0 compile harness.yaml --target claude-code --dry-run',
+      'npx @harnessprotocol/cli@0.19.0 compile harness.yaml --target claude-code',
+      '```',
+      '',
+      'Inspect `CLAUDE.md`, `.mcp.json` and `.claude/settings.json` yourself. In 0.19.0, `check` verifies the instruction here but skips the server and permissions. Discard the test directory to undo this example.',
+      '',
+      '### Development CLI only',
+      '',
+      'Use the following workflow only with a build that includes the managed marker fix. Skip the rest of this step on 0.19.0. Its `apply` can write a different marker than `check` expects. The rollback below applies only to an `apply` transaction.',
+    ].join('\n') + development.replaceAll('npx @harnessprotocol/cli ', 'harness-kit ');
+  }
   return text;
 }
 
