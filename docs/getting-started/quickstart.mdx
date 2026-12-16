@@ -51,23 +51,36 @@ check-jsonschema --schemafile https://harnessprotocol.io/schema/v1/harness.schem
 
 The `$schema` line also gives you completion and inline errors in editors that read JSON Schema, such as VS Code with a YAML extension.
 
-## 3. Preview, then apply
+## 3. Preview with CLI 0.19.0
+
+Use an empty test directory containing only your validated `harness.yaml`. Preview the files, then write them if the preview looks right.
+
+```bash
+npx @harnessprotocol/cli@0.19.0 compile harness.yaml --target claude-code --dry-run
+npx @harnessprotocol/cli@0.19.0 compile harness.yaml --target claude-code
+```
+
+Inspect `CLAUDE.md`, `.mcp.json` and `.claude/settings.json` yourself. In 0.19.0, `check` verifies the instruction here but skips the server and permissions. Discard the test directory to undo this example.
+
+### Development CLI only
+
+Use the following workflow only with a build that includes the managed marker fix. Skip the rest of this step on 0.19.0. Its `apply` can write a different marker than `check` expects. The rollback below applies only to an `apply` transaction.
 
 Preview the native config files harness-kit would write. Nothing changes on disk:
 
 ```bash
-npx @harnessprotocol/cli apply harness.yaml --target claude-code
+harness-kit apply harness.yaml --target claude-code
 ```
 
 Substitute your tool for `claude-code` in both commands. For example, `--target codex` writes the instruction to `AGENTS.md`. Configure the server and permissions manually for that target. Omitting the target selects all tools. Review the preview before writing.
 
 ```bash
-npx @harnessprotocol/cli apply harness.yaml --target claude-code --yes
+harness-kit apply harness.yaml --target claude-code --yes
 ```
 
 ### Verify and undo
 
-Run `npx @harnessprotocol/cli check harness.yaml --target claude-code` to check managed entries. Preview a rollback with `npx @harnessprotocol/cli rollback`. Add `--yes` to restore the previous files.
+Run `harness-kit check harness.yaml --target claude-code` to check managed entries. Preview a rollback with `harness-kit rollback`. Add `--yes` to restore the previous files.
 
 ### Document versions
 

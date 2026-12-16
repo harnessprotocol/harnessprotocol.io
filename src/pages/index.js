@@ -27,19 +27,19 @@ permissions:
 const steps = [
   {
     title: 'Validate',
-    command: 'npx @harnessprotocol/cli validate harness.yaml',
+    command: 'npx @harnessprotocol/cli@0.19.0 validate harness.yaml',
     description: 'Checks the v1 schema, names and environment declarations.',
   },
   {
     title: 'Preview',
-    command: 'npx @harnessprotocol/cli apply harness.yaml --target claude-code',
+    command: 'npx @harnessprotocol/cli@0.19.0 compile harness.yaml --target claude-code --dry-run',
     description:
       'Preview the Claude Code files. Substitute your tool in both commands and review any skipped settings.',
   },
   {
-    title: 'Apply',
-    command: 'npx @harnessprotocol/cli apply harness.yaml --target claude-code --yes',
-    description: 'Writes those files.',
+    title: 'Compile',
+    command: 'npx @harnessprotocol/cli@0.19.0 compile harness.yaml --target claude-code',
+    description: 'Writes the files. Inspect CLAUDE.md, .mcp.json and .claude/settings.json before using them.',
   },
 ];
 
@@ -174,7 +174,7 @@ function TryIt() {
     <section className="home-section">
       <div className="home-shell home-steps">
         <div className="home-section__intro">
-          <h2>Try it on your own project</h2>
+          <h2>Try it in an empty directory</h2>
           <p>
             Save the file above as <code>harness.yaml</code> and run these with
             Node.js 24 or later. You can also check a file with any JSON Schema
